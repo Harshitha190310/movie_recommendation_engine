@@ -109,3 +109,45 @@ pytest                                 # sanity checks + a headless run of the a
 
 - Movie data and posters: [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.
 - Anime data: [MyAnimeList](https://myanimelist.net/) via the Kaggle *Anime Recommendations Database*; cover images via [Jikan](https://jikan.moe/).
+
+## Note: how to run it and check that it works
+
+### Run it
+
+First time only (sets up a virtual environment and installs everything):
+
+```bash
+python -m venv .venv
+# Windows:  .venv\Scripts\activate      macOS/Linux:  source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+Every time after that:
+
+```bash
+# Windows:  .venv\Scripts\activate      macOS/Linux:  source .venv/bin/activate
+streamlit run app.py
+```
+
+The app opens at http://localhost:8501. Press `Ctrl+C` in the terminal to stop it.
+
+> On Windows, if activating gives a "running scripts is disabled" error, run this once in PowerShell:
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+### Check that it works
+
+1. **Run the tests** (with the virtual environment active):
+
+   ```bash
+   python -m pytest
+   ```
+
+   It should end with `5 passed`. The tests check both recommenders and also start the app headlessly to make sure it loads without errors.
+
+2. **Check the app in the browser** at http://localhost:8501:
+   - The page shows two tabs: **Hollywood movies** and **Anime**.
+   - The Movies tab opens with *The Dark Knight (2008)* selected, and the results include *The Dark Knight Rises* and *Batman Begins*, each with a match percentage.
+   - The Anime tab opens with *Death Note* selected, and the results include *Code Geass*.
+   - Picking another title or moving the **How many?** slider updates the results.
+
+3. **Images are optional.** Without a `TMDB_API_KEY` the Movies tab shows a "Posters are off" message and grey title cards; this is expected (see [Movie posters](#movie-posters-tmdb-api-key)). Anime covers need no key, but if the Jikan API is unreachable they also fall back to title cards. Recommendations work either way.
