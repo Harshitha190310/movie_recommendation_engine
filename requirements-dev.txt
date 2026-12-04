@@ -1,0 +1,5 @@
+# Needed to rebuild the models and run the tests
+-r requirements.txt
+scikit-learn>=1.5
+scipy>=1.13
+pytest>=8.0
